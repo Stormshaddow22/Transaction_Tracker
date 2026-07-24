@@ -145,6 +145,10 @@ document.addEventListener('DOMContentLoaded', () => {
     if (fromDateInput) fromDateInput.value = currentVal;
     if (toDateInput) toDateInput.value = currentVal;
 
+    // Ensure the date inputs explicitly default to the current year-month value if empty
+    if (fromDateInput && !fromDateInput.value) fromDateInput.value = currentVal;
+    if (toDateInput && !toDateInput.value) toDateInput.value = currentVal;
+
     if (btnTrading) {
         btnTrading.addEventListener('click', () => {
             currentMode = 'trading';
@@ -364,8 +368,6 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     function renderDeliveriesView(txs, fromVal, toVal) {
-        if (mainChartTitle) mainChartTitle.textContent = 'Deliveries: Earnings & Expenses';
-
         let stats = {
             uber: { name: 'Uber', count: 0, earned: 0 },
             justeat: { name: 'Just Eat', count: 0, earned: 0 },
@@ -409,6 +411,21 @@ document.addEventListener('DOMContentLoaded', () => {
             }
             if (dashContent) dashContent.classList.add('hidden');
             return;
+        }
+
+        const totalDeliveryEarned = ['uber', 'justeat', 'amazon'].reduce((sum, k) => sum + stats[k].earned, 0);
+        const totalDeliveryExpense = stats.expense.expense;
+        const totalDeliveryProfit = totalDeliveryEarned - totalDeliveryExpense;
+
+        if (mainChartTitle) {
+            mainChartTitle.innerHTML = `
+                Deliveries: Earnings & Expenses<br>
+                <span style="font-size: 11px; font-weight: normal; color: var(--label-color);">
+                    Total Earnings: <strong style="color: #107c41;">£${totalDeliveryEarned.toFixed(2)}</strong> | 
+                    Total Expenses: <strong style="color: #d83b01;">£${totalDeliveryExpense.toFixed(2)}</strong> | 
+                    Total Profit: <strong style="color: ${totalDeliveryProfit >= 0 ? '#107c41' : '#d83b01'};">£${totalDeliveryProfit.toFixed(2)}</strong>
+                </span>
+            `;
         }
 
         const maxVal = Math.max(...activeItems.map(k => {
@@ -460,6 +477,15 @@ document.addEventListener('DOMContentLoaded', () => {
                 </div>
             `;
         });
+
+        // Add the extra Total Profit Summary Box for Deliveries at the end
+        sideCardsHtml += `
+            <div class="side-card" style="border: 2px dashed #107c41;">
+                <div class="side-card-title" style="color: #107c41; font-weight: bold;">Total Profit</div>
+                <div style="font-size: 11px; color: var(--label-color);">Earnings minus Expenses</div>
+                <div class="side-card-val" style="color: ${totalDeliveryProfit >= 0 ? '#107c41' : '#d83b01'};">£${totalDeliveryProfit.toFixed(2)}</div>
+            </div>
+        `;
 
         if (mainBarChart) {
             mainBarChart.innerHTML = `
