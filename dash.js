@@ -324,7 +324,7 @@ document.addEventListener('DOMContentLoaded', () => {
             sideCardsHtml += `
                 <div class="side-card">
                     <div class="side-card-title">${key === 'expense' ? 'Trading Expenses' : item.name}</div>
-                    <div style="font-size: 11px; color: var(--label-color);">${key === 'expense' ? 'Stock Outflows' : 'Sold: ' + item.count}</div>
+                    <div style="font-size: 11px; color: var(--label-color);">${key === 'expense' ? 'ReStock & Accessories' : 'Sold: ' + item.count}</div>
                     <div class="side-card-val" style="color: ${key === 'expense' ? '#d83b01' : 'inherit'};">£${key === 'expense' ? item.expense.toFixed(2) : item.value.toFixed(2)}</div>
                 </div>
             `;
