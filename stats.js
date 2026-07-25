@@ -254,15 +254,8 @@ document.addEventListener('DOMContentLoaded', () => {
                 }
             }
 
-            // Format date nicely as dd mmm yyyy (e.g. 23 July 2026)
-            let formattedDate = tx.date ? tx.date.split('T')[0] : '';
-            if (formattedDate) {
-                const d = new Date(formattedDate);
-                if (!isNaN(d.getTime())) {
-                    const options = { day: '2-digit', month: 'short', year: 'numeric' };
-                    formattedDate = d.toLocaleDateString('en-GB', options).replace(/,/g, '');
-                }
-            }
+            // Directly display the exact date string from Column B
+            let formattedDate = tx.date ? String(tx.date).trim() : '';
 
             // Ensure correct currency alignment: minus sign first, then £ (e.g., -£8.24)
             let rawAmtStr = String(tx.amount || '').trim().replace('£', '');
