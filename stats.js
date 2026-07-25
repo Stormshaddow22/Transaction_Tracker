@@ -102,20 +102,7 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     }
 
-    if (connectSheetsBtn) {
-        connectSheetsBtn.addEventListener('click', () => {
-            const currentUrl = localStorage.getItem('googleSheetsUrl') || '';
-            const userUrl = prompt("Paste your Google Apps Script Web App URL here:", currentUrl);
-            
-            if (userUrl !== null && userUrl.trim() !== "") {
-                localStorage.setItem('googleSheetsUrl', userUrl.trim());
-                alert("Google Sheets connection saved!");
-            } else if (userUrl !== null && userUrl.trim() === "") {
-                localStorage.removeItem('googleSheetsUrl');
-                alert("Connection URL cleared.");
-            }
-        });
-    }
+    
     // ==========================================
 
     // Report / Stats Logic
@@ -218,6 +205,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 <thead>
                     <tr style="border-bottom: 2px solid var(--input-border); text-align: left; color: var(--label-color);">
                         <th style="padding: 8px;">Date</th>
+                        <th style="padding: 8px;">Type</th>
                         <th style="padding: 8px;">Description</th>
                         <th style="padding: 8px;">Flow</th>
                         <th style="padding: 8px; text-align: right;">Amount</th>
@@ -257,6 +245,10 @@ document.addEventListener('DOMContentLoaded', () => {
             // Directly display the exact date string from Column B
             let formattedDate = tx.date ? String(tx.date).trim() : '';
 
+            // Column D (Type) and Column E (Description) separately
+            const colDType = tx.type ? String(tx.type).trim() : '';
+            const colEDesc = tx.description ? String(tx.description).trim() : '';
+
             // Ensure correct currency alignment: minus sign first, then £ (e.g., -£8.24)
             let rawAmtStr = String(tx.amount || '').trim().replace('£', '');
             let formattedAmount = '';
@@ -270,7 +262,8 @@ document.addEventListener('DOMContentLoaded', () => {
             html += `
                 <tr style="border-bottom: 1px solid var(--input-border);">
                     <td style="padding: 8px;">${formattedDate}</td>
-                    <td style="padding: 8px;">${tx.category || ''}</td>
+                    <td style="padding: 8px;">${colDType}</td>
+                    <td style="padding: 8px;">${colEDesc}</td>
                     <td style="padding: 8px; color: ${flowVal.includes('out') ? '#d83b01' : '#107c41'}; font-weight: bold;">${tx.flow || ''}</td>
                     <td style="padding: 8px; text-align: right; font-weight: bold;">${formattedAmount}</td>
                 </tr>
@@ -296,7 +289,7 @@ document.addEventListener('DOMContentLoaded', () => {
         if (statRestockExpense) statRestockExpense.textContent = `£${restockExpense.toFixed(2)}`;
 
         if (statsSummary) statsSummary.classList.remove('hidden');
-        if (downloadPdfBtn) downloadPdfBtn.classList.remove('hidden');
+        if (downloadPdfBtn) downloadPdfBtn.classList.add('hidden');
         if (reportResults) reportResults.innerHTML = html;
     }
 });

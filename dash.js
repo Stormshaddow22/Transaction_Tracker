@@ -102,21 +102,7 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     }
 
-    if (connectSheetsBtn) {
-        connectSheetsBtn.addEventListener('click', () => {
-            const currentUrl = localStorage.getItem('googleSheetsUrl') || '';
-            const userUrl = prompt("Paste your Google Apps Script Web App URL here:", currentUrl);
-            
-            if (userUrl !== null && userUrl.trim() !== "") {
-                localStorage.setItem('googleSheetsUrl', userUrl.trim());
-                alert("Google Sheets connection saved!");
-            } else if (userUrl !== null && userUrl.trim() === "") {
-                localStorage.removeItem('googleSheetsUrl');
-                alert("Connection URL cleared.");
-            }
-        });
-    }
-    // ==========================================
+        // ==========================================
 
     // Dashboard Specific Logic
     const loadDashBtn = document.getElementById('loadDashBtn');
