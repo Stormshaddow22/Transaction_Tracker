@@ -108,6 +108,7 @@ document.addEventListener('DOMContentLoaded', () => {
     // Report / Stats Logic
     const loadReportBtn = document.getElementById('loadReportBtn');
     const downloadPdfBtn = document.getElementById('downloadPdfBtn');
+    const printReportBtn = document.getElementById('printReportBtn');
     const fromDateInput = document.getElementById('fromDate');
     const toDateInput = document.getElementById('toDate');
     const statsSummary = document.getElementById('statsSummary');
@@ -184,6 +185,7 @@ document.addEventListener('DOMContentLoaded', () => {
         if (transactions.length === 0) {
             if (statsSummary) statsSummary.classList.add('hidden');
             if (downloadPdfBtn) downloadPdfBtn.classList.add('hidden');
+            if (printReportBtn) printReportBtn.classList.add('hidden');
             if (reportResults) reportResults.innerHTML = '<p style="text-align: center; color: var(--label-color);">No transactions found for the selected date range.</p>';
             return;
         }
@@ -242,14 +244,10 @@ document.addEventListener('DOMContentLoaded', () => {
                 }
             }
 
-            // Directly display the exact date string from Column B
             let formattedDate = tx.date ? String(tx.date).trim() : '';
-
-            // Column D (Type) and Column E (Description) separately
             const colDType = tx.type ? String(tx.type).trim() : '';
             const colEDesc = tx.description ? String(tx.description).trim() : '';
 
-            // Ensure correct currency alignment: minus sign first, then £ (e.g., -£8.24)
             let rawAmtStr = String(tx.amount || '').trim().replace('£', '');
             let formattedAmount = '';
             if (flowVal.includes('out') || rawAmtStr.startsWith('-')) {
@@ -290,6 +288,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
         if (statsSummary) statsSummary.classList.remove('hidden');
         if (downloadPdfBtn) downloadPdfBtn.classList.add('hidden');
+        if (printReportBtn) printReportBtn.classList.remove('hidden');
         if (reportResults) reportResults.innerHTML = html;
     }
 });

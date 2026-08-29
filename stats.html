@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>Sales Statment</title>
+    <title>Sales Statement</title>
     
     <!-- PWA Manifest & iOS Support -->
     <link rel="manifest" href="manifest.json">
@@ -23,11 +23,20 @@
 
         /* Print-specific rules */
         @media print {
-            #mainTitle {
+            #mainTitle,
+            .filter-section,
+            #downloadPdfBtn,
+            #printReportBtn,
+            .top-left-bar,
+            .top-right-bar {
                 display: none !important;
             }
             #printHeader {
                 display: flex !important;
+            }
+            /* Remove border from print profile image */
+            #printProfileImg {
+                border: none !important;
             }
             .form-container {
                 padding: 10px 0 !important;
@@ -44,7 +53,7 @@
 <!-- Top Left Floating Bar: Logo (Leftmost) -->
 <div class="top-left-bar">
     <div class="profile-container" id="profileContainer" title="Custom Logo / Profile Picture">
-        <span class="profile-placeholder" id="profileInitials">Me</span>
+        <span class="profile-placeholder" id="profileInitials">LOGO</span>
         <img id="profileImg" src="" alt="Logo" class="hidden">
     </div>
 </div>
@@ -81,7 +90,10 @@
                 <input type="month" id="toDate">
             </div>
         </div>
-        <button type="button" id="loadReportBtn">Show Report</button>
+        <div style="display: flex; gap: 10px;">
+            <button type="button" id="loadReportBtn" style="flex: 2;">Show Report</button>
+            <button type="button" id="printReportBtn" class="hidden" style="flex: 1; background: #252fc2;">Print / View</button>
+        </div>
     </div>
 
     <!-- Summary Cards -->
@@ -141,5 +153,15 @@
 <!-- Stats JavaScript Link -->
 <script src="settings.js" defer></script>
 <script src="stats.js" defer></script>
+<script>
+    document.addEventListener('DOMContentLoaded', () => {
+        const printReportBtn = document.getElementById('printReportBtn');
+        if (printReportBtn) {
+            printReportBtn.addEventListener('click', () => {
+                window.print();
+            });
+        }
+    });
+</script>
 </body>
 </html>
